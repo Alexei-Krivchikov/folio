@@ -10,6 +10,7 @@ The site is feature-complete but only runs locally. It needs a public address, a
 ## Decision
 
 - **Hosting:** Vercel Hobby, project `alexei-krivchikov`, address `alexei-krivchikov.vercel.app`, until a custom domain is bought. Moving to a domain later means changing `NEXT_PUBLIC_SITE_URL` and the domain setting in Vercel; no code edit.
+- **Site URL:** An unset, empty, or whitespace-only `NEXT_PUBLIC_SITE_URL` uses `http://localhost:3000` so a blank local configuration can still build. A nonblank value must parse as a URL. This keeps invalid configured values visible during the build. The shared URL applies to page metadata, `robots.txt`, and the sitemap.
 - **Deploy path:** Vercel Git integration with Root Directory `apps/web`, deploying `main` to production and every pull request to a preview. Not the Vercel CLI.
 - **Analytics:** Vercel Web Analytics (`@vercel/analytics`), which is cookieless, so there is no consent banner. Not a cookie-based tool.
 - **Plan restriction:** the Hobby plan is for non-commercial use only. A personal portfolio satisfies this; the constraint must be revisited if the site ever carries commercial work.
