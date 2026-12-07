@@ -3,9 +3,7 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@folio/ui": ["./packages/ui/src"],
-      "@folio/shared": ["./packages/shared/src"],
-      "@folio/config": ["./packages/config/src"]
+      "@folio/ui": ["./packages/ui/src"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"],

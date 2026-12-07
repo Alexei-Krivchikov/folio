@@ -10,7 +10,7 @@ Initially considered `apps/api` (Hono). But MVP = static showcase (Hero, Project
 ## Decision
 
 - **MVP without DB and without `apps/api`** — content as MDX files, contact via `mailto:` + external links
-- Keep `packages/shared` ready for future zod/drizzle schemas
+- No placeholder schema package: the slot returns when the first real schema exists
 - Defer PG+Drizzle+Route Handlers to phase 2 (guestbook/views)
 
 ## Alternatives

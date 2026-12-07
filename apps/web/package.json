@@ -7,6 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "biome check .",
+    "test": "node --test",
     "typecheck": "content-collections build && tsc --noEmit"
   },
   "dependencies": {

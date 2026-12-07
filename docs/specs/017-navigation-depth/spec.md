@@ -1,6 +1,6 @@
 # Spec 017 — Deepen the navigation modules
 
-Status: Ready
+Status: Done
 
 ## Problem Statement
 
