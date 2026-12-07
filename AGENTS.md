@@ -11,3 +11,7 @@ Default canonical labels: needs-triage, needs-info, ready-for-agent, ready-for-h
 ### Domain docs
 
 Single-context: root `CONTEXT.md` + `docs/adr/`. See `docs/agents/domain.md`.
+
+## Pull requests
+
+Write pull request titles and descriptions in English, including drafts.
