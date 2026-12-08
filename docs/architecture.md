@@ -11,7 +11,7 @@ Refs: tajmirul.site, vikasdev-in.vercel.app — dark premium, Tailwind, Motion.
 ## Monorepo
 
 - **Manager:** pnpm 11 workspaces (`pnpm-workspace.yaml`)
-- **Orchestrator:** Turborepo 2 (`turbo.json` — tasks: build/dev/lint/typecheck)
+- **Orchestrator:** Turborepo 2 (`turbo.json` — tasks: build/dev/lint/test/typecheck)
 - **Tooling:** Biome 2 (lint/format, `biome.json` at root), TypeScript 5 strict (`tsconfig.base.json`)
 - **Deploys:** Vercel Hobby, Git integration with Root Directory `apps/web`, at `alexei-krivchikov.vercel.app` (ADR 0005)
 
@@ -19,8 +19,7 @@ Refs: tajmirul.site, vikasdev-in.vercel.app — dark premium, Tailwind, Motion.
 folio/
   apps/web           # Next.js 16 App Router
   packages/ui        # Ember tokens and primitives
-  packages/shared    # placeholder (future: schemas, drizzle schema)
-  packages/config    # placeholder
+  scripts/           # lighthouse-summary.mjs (CI job summary)
   docs/              # specs, adr, this file
 ```
 
@@ -76,7 +75,11 @@ Ember tokens in `src/tailwind.css` (background, foreground, muted, accent with g
 ```bash
 pnpm install
 pnpm lint            # biome check .
+pnpm test            # node --test
 pnpm typecheck       # turbo typecheck
 pnpm build           # turbo build
+pnpm check           # lint, test, typecheck, build (what CI runs)
 pnpm dev             # http://localhost:3000
 ```
+
+Tests use the built-in `node --test` runner and live next to the code as `*.test.mjs`. Node 22.18 or newer is required: importing TypeScript modules from a test needs no flag there.

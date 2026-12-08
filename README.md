@@ -20,7 +20,7 @@ Goal: show recruiters real work, not just claims, in a few minutes: a dark Ember
 - **Animation:** Motion 13 + Lenis, an `ogl` fragment shader in the Hero, React `ViewTransition` for Case study navigation (GSAP in Lab phase 2)
 - **Content:** MDX via content-collections (static, no DB for MVP)
 - **Tooling:** Biome 2
-- **CI:** GitHub Actions: `ci.yml` (lint, typecheck, build) and `lighthouse.yml` (Lighthouse report on every PR, never blocks)
+- **CI:** GitHub Actions: `ci.yml` (lint, test, typecheck, build) and `lighthouse.yml` (Lighthouse report on every PR, never blocks)
 
 Full decisions: `docs/adr/`
 
@@ -30,8 +30,6 @@ Full decisions: `docs/adr/`
 folio/
   apps/web              # Next.js portfolio
   packages/ui           # design system: Ember tokens, shadcn-style and motion primitives
-  packages/shared       # placeholder, no schemas yet
-  packages/config       # placeholder
   scripts/              # lighthouse-summary.mjs (CI job summary)
   lighthouserc.json     # Lighthouse CI settings
   .github/workflows/    # ci.yml, lighthouse.yml
@@ -50,7 +48,9 @@ pnpm install
 pnpm dev        # http://localhost:3000
 pnpm build      # turbo build
 pnpm lint       # biome check
+pnpm test       # node --test
 pnpm typecheck  # turbo typecheck
+pnpm check      # lint, test, typecheck, build
 ```
 
 ## Docs
@@ -73,4 +73,6 @@ pnpm typecheck  # turbo typecheck
 | `pnpm build` | Turbo build |
 | `pnpm lint` | Biome check |
 | `pnpm lint:fix` | Biome autofix |
+| `pnpm test` | Node test runner |
 | `pnpm typecheck` | Turbo typecheck |
+| `pnpm check` | Lint, test, typecheck and build |
