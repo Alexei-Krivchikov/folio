@@ -8,6 +8,7 @@ import type { ComponentProps } from "react";
 import { NextProject } from "@/components/projects/next-project";
 import { ProjectCover } from "@/components/projects/project-cover";
 import { formatProjectMeta, getNextProject, getProject, getProjectLinks, getProjects } from "@/lib/projects";
+import { createMetadata } from "@/lib/site";
 import { projectCoverTransitionName } from "@/lib/view-transition";
 
 export const dynamicParams = false;
@@ -22,10 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return {
-    title: `${project.name} — Alexei Krivchikov`,
-    description: project.summary,
-  };
+  return createMetadata({ title: project.name, description: project.summary });
 }
 
 const mdxComponents = {
