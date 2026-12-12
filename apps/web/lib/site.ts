@@ -1,13 +1,15 @@
-export function resolveSiteUrl(env: NodeJS.ProcessEnv): URL {
+export function resolveSiteUrl(env: { NEXT_PUBLIC_SITE_URL?: string }): URL {
   return new URL(env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000");
 }
 
-export const siteUrl = resolveSiteUrl(process.env);
+export const siteUrl = resolveSiteUrl({ NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL });
+
+const name = "Alexei Krivchikov";
 
 export const site = {
   url: siteUrl,
-  name: "Alexei Krivchikov",
-  title: "Alexei Krivchikov — Frontend Developer",
+  name,
+  title: `${name} — Frontend Developer`,
   description: "Frontend developer building a visual chatbot editor and a real-time CRM inbox.",
   locale: "en_US",
   links: {
