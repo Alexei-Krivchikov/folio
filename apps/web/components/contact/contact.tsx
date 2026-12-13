@@ -5,11 +5,12 @@ import { motion } from "motion/react";
 import { usePrefersReducedMotion } from "@/components/motion/use-prefers-reduced-motion";
 import { fadeUpVariants, staggerVariants, viewportOnce } from "@/components/motion/variants";
 import { sectionIndex } from "@/lib/sections";
+import { site } from "@/lib/site";
 
 const links = [
-  { label: "Telegram", href: "https://t.me/A1exe1ch", external: true, primary: true },
-  { label: "Email", href: "mailto:krivchikov.alexei@gmail.com", external: false, primary: true },
-  { label: "GitHub", href: "https://github.com/Alexei-Krivchikov", external: true, primary: false },
+  { label: "Telegram", href: site.links.telegram, external: true, primary: true },
+  { label: "Email", href: site.links.email, external: false, primary: true },
+  { label: "GitHub", href: site.links.github, external: true, primary: false },
 ] as const;
 
 const CLOSING_FONT_SIZE = "clamp(2.25rem, calc((100vw - 3rem) / 7), 6rem)";

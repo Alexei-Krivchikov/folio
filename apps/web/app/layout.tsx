@@ -4,7 +4,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { ogColors } from "@/components/og/og-template";
 import { LenisProvider } from "@/components/providers/lenis-provider";
-import { siteUrl } from "@/lib/site";
+import { createMetadata, site } from "@/lib/site";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -27,25 +27,9 @@ const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument-serif",
 });
 
-const title = "Alexei Krivchikov — Frontend Developer";
-const description = "Frontend developer building a visual chatbot editor and a real-time CRM inbox.";
-
 export const metadata: Metadata = {
-  metadataBase: siteUrl,
-  title,
-  description,
-  openGraph: {
-    type: "website",
-    title,
-    description,
-    siteName: "Alexei Krivchikov",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-  },
+  metadataBase: site.url,
+  ...createMetadata(),
 };
 
 export const viewport: Viewport = {
