@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { site } from "@/lib/site";
 
 type OgFont = {
   name: string;
@@ -15,7 +16,7 @@ let cache: Promise<OgFont[]> | undefined;
 async function load(weight: 700 | 800): Promise<OgFont> {
   const file = await readFile(join(FONT_DIR, `bricolage-grotesque-latin-${weight}-normal.woff`));
   const data = file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength) as ArrayBuffer;
-  return { name: "Bricolage Grotesque", data, weight, style: "normal" };
+  return { name: site.ogFontFamily, data, weight, style: "normal" };
 }
 
 export function getOgFonts(): Promise<OgFont[]> {

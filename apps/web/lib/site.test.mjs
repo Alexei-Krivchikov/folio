@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { resolveSiteUrl } from "./site.ts";
+import { paletteCustomProperties, resolveSiteUrl, site } from "./site.ts";
 
 for (const [scenario, env, expected] of [
   ["unset", {}, "http://localhost:3000/"],
@@ -12,3 +12,17 @@ for (const [scenario, env, expected] of [
     assert.equal(resolveSiteUrl(env).href, expected);
   });
 }
+
+test("the site module owns the monogram and the palette", () => {
+  assert.equal(site.monogram, "AK");
+  assert.deepEqual(paletteCustomProperties(), {
+    "--background": site.palette.background,
+    "--foreground": site.palette.foreground,
+    "--muted": site.palette.muted,
+    "--dim": site.palette.dim,
+    "--accent": site.palette.accent,
+    "--accent-from": site.palette.accentFrom,
+    "--accent-to": site.palette.accentTo,
+    "--border": site.palette.border,
+  });
+});
