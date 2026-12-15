@@ -2,9 +2,8 @@ import { Grain, ScrollProgress } from "@folio/ui";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist_Mono, Instrument_Serif } from "next/font/google";
-import { ogColors } from "@/components/og/og-template";
 import { LenisProvider } from "@/components/providers/lenis-provider";
-import { createMetadata, site } from "@/lib/site";
+import { createMetadata, paletteCustomProperties, site } from "@/lib/site";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -33,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: ogColors.background,
+  themeColor: site.palette.background,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -42,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       suppressHydrationWarning
       className={`${bricolage.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      style={paletteCustomProperties()}
     >
       <body className="bg-background font-sans text-foreground">
         <LenisProvider>{children}</LenisProvider>

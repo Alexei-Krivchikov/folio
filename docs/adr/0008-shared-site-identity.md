@@ -9,7 +9,7 @@ Site identity and metadata were duplicated across routes, and the manifest descr
 
 ## Decision
 
-The site module owns the site URL, name, title, description, locale, outbound links and Open Graph font family. Metadata uses the site defaults for the home page and appends the site name to a page-specific title. Open Graph and Twitter use the same title and description as the page. The manifest uses the shared description and site URL; robots and sitemap also use that URL. The URL configuration and fallback remain governed by ADR 0005.
+The site module owns the site URL, name, monogram, title, description, locale, outbound links, Open Graph font family and brand palette. Metadata uses the site defaults for the home page and appends the site name to a page-specific title. Open Graph and Twitter use the same title and description as the page. The manifest uses the shared description and site URL; robots and sitemap also use that URL. The URL configuration and fallback remain governed by ADR 0005.
 
 ## Consequences
 

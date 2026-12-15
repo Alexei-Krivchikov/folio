@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
-import { ogColors } from "@/components/og/og-template";
 import { getOgFonts } from "@/lib/og-fonts";
+import { site } from "@/lib/site";
 
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
@@ -15,16 +15,16 @@ export default async function Icon() {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        background: ogColors.background,
-        color: ogColors.foreground,
+        background: site.palette.background,
+        color: site.palette.foreground,
         fontSize: 19,
         fontWeight: 800,
         letterSpacing: -1,
-        fontFamily: "Bricolage Grotesque",
+        fontFamily: site.ogFontFamily,
       }}
     >
-      <div style={{ display: "flex" }}>AK</div>
-      <div style={{ display: "flex", width: 18, height: 3, marginTop: 1, background: ogColors.accent }} />
+      <div style={{ display: "flex" }}>{site.monogram}</div>
+      <div style={{ display: "flex", width: 18, height: 3, marginTop: 1, background: site.palette.accent }} />
     </div>,
     { ...size, fonts: await getOgFonts() },
   );
