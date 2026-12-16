@@ -1,4 +1,5 @@
 import { HudLabel, LocalTime } from "@folio/ui";
+import { copyrightLine } from "@/lib/site";
 
 const CAPTION = "tracking-[0.12em]";
 
@@ -15,7 +16,7 @@ export function Footer() {
           </HudLabel>
         </div>
         <HudLabel as="p" className={`${CAPTION} w-full md:text-left`}>
-          © {new Date().getFullYear()} Alexei Krivchikov
+          {copyrightLine()}
         </HudLabel>
       </div>
     </footer>

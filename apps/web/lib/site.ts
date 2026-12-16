@@ -36,6 +36,10 @@ export const site = {
   },
 } as const;
 
+export function copyrightLine(year = new Date().getFullYear()): string {
+  return `© ${year} ${site.name}`;
+}
+
 export function paletteCustomProperties(): CSSProperties & Record<`--${string}`, string> {
   return {
     "--background": site.palette.background,

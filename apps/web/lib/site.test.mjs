@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { paletteCustomProperties, resolveSiteUrl, site } from "./site.ts";
+import { copyrightLine, paletteCustomProperties, resolveSiteUrl, site } from "./site.ts";
 
 for (const [scenario, env, expected] of [
   ["unset", {}, "http://localhost:3000/"],
@@ -12,6 +12,10 @@ for (const [scenario, env, expected] of [
     assert.equal(resolveSiteUrl(env).href, expected);
   });
 }
+
+test("the site module builds the footer copyright from the site name and a year", () => {
+  assert.equal(copyrightLine(2026), "© 2026 Alexei Krivchikov");
+});
 
 test("the site module owns the monogram and the palette", () => {
   assert.equal(site.monogram, "AK");
