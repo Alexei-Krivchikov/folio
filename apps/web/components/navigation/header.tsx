@@ -7,6 +7,7 @@ import { useCallback, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/components/motion/use-prefers-reduced-motion";
 import { useLenis } from "@/components/providers/lenis-provider";
 import { NAV_LINKS } from "@/lib/sections";
+import { site } from "@/lib/site";
 import { useActiveSection } from "./active-section";
 import { HEADER_PILL_HEIGHT, HEADER_TOP_GAP } from "./header-geometry";
 import { NavOverlay } from "./nav-overlay";
@@ -87,7 +88,7 @@ export function Header() {
             onClick={handleLogoClick}
             className={cn("flex h-11 items-center text-sm md:h-auto font-semibold text-foreground", focusRing)}
           >
-            Alexei Krivchikov
+            {site.name}
           </Link>
 
           <NavLinks active={active} />

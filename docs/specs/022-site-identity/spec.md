@@ -1,6 +1,6 @@
 # Spec 022 — Site identity: one module for who the site is
 
-Status: Ready
+Status: Done
 
 ## Problem Statement
 

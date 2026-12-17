@@ -1,10 +1,9 @@
 import { AccentText, buttonVariants, HudLabel } from "@folio/ui";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { createMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Page not found — Alexei Krivchikov",
-};
+export const metadata: Metadata = createMetadata({ title: "Page not found" });
 
 const glow = [
   "radial-gradient(55% 50% at 50% 38%, color-mix(in srgb, var(--accent-to) 22%, transparent), transparent 72%)",
