@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 import type { ComponentProps } from "react";
 import { NextProject } from "@/components/projects/next-project";
 import { ProjectCover } from "@/components/projects/project-cover";
-import { formatProjectMeta, getNextProject, getProject, getProjectLinks, getProjects } from "@/lib/projects";
+import { deriveProjectDisplay, getNextProject, getProject, getProjects } from "@/lib/projects";
 import { createMetadata } from "@/lib/site";
 import { projectCoverTransitionName } from "@/lib/view-transition";
 
@@ -61,7 +61,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const project = getProject(slug);
   if (!project) notFound();
   const nextProject = getNextProject(slug);
-  const links = getProjectLinks(project);
+  const { caseStudyMeta, links } = deriveProjectDisplay(project);
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -74,7 +74,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </Link>
 
         <div className="mt-8">
-          <SectionHeading as="h1" label={`[ ${formatProjectMeta(project)} ]`}>
+          <SectionHeading as="h1" label={`[ ${caseStudyMeta} ]`}>
             {project.name}
           </SectionHeading>
           <p className="mt-4 max-w-[68ch] text-base leading-relaxed text-muted md:text-lg">{project.summary}</p>
