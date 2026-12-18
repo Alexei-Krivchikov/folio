@@ -43,18 +43,22 @@ export function deriveProjectDisplay(
   const cardMeta = [employer, year].filter(Boolean).join(" · ");
 
   return {
-    slug,
-    name,
-    type,
-    summary,
-    stack,
-    cover,
-    number: `[${String(order).padStart(2, "0")}]`,
-    typeLabel,
-    caseStudyMeta: `${typeLabel} · ${cardMeta}`,
-    cardMeta,
-    links: getProjectLinks(links),
+    card: {
+      slug,
+      name,
+      type,
+      summary,
+      stack,
+      cover,
+      number: `[${String(order).padStart(2, "0")}]`,
+      typeLabel,
+      meta: cardMeta,
+    },
+    caseStudy: {
+      meta: `${typeLabel} · ${cardMeta}`,
+      links: getProjectLinks(links),
+    },
   };
 }
 
-export type ProjectDisplay = ReturnType<typeof deriveProjectDisplay>;
+export type ProjectCardDisplay = ReturnType<typeof deriveProjectDisplay>["card"];

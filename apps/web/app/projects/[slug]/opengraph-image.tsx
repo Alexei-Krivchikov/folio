@@ -19,13 +19,13 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   if (!project) notFound();
 
   const accent = project.accent ?? site.palette.accent;
-  const { number, caseStudyMeta } = deriveProjectDisplay(project);
+  const { card, caseStudy } = deriveProjectDisplay(project);
 
   return new ImageResponse(
-    <OgTemplate accent={accent} watermark={number}>
+    <OgTemplate accent={accent} watermark={card.number}>
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         <div style={{ display: "flex", fontSize: 64, fontWeight: 700, color: accent }}>{project.name}</div>
-        <div style={{ display: "flex", fontSize: 28, color: site.palette.muted }}>{caseStudyMeta}</div>
+        <div style={{ display: "flex", fontSize: 28, color: site.palette.muted }}>{caseStudy.meta}</div>
         <div style={{ display: "flex", fontSize: 22, color: site.palette.dim, maxWidth: 1040, lineHeight: 1.35 }}>
           {project.stack.join(" · ")}
         </div>

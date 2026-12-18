@@ -61,7 +61,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const project = getProject(slug);
   if (!project) notFound();
   const nextProject = getNextProject(slug);
-  const { caseStudyMeta, links } = deriveProjectDisplay(project);
+  const { meta, links } = deriveProjectDisplay(project).caseStudy;
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -74,7 +74,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </Link>
 
         <div className="mt-8">
-          <SectionHeading as="h1" label={`[ ${caseStudyMeta} ]`}>
+          <SectionHeading as="h1" label={`[ ${meta} ]`}>
             {project.name}
           </SectionHeading>
           <p className="mt-4 max-w-[68ch] text-base leading-relaxed text-muted md:text-lg">{project.summary}</p>

@@ -48,7 +48,7 @@ lib/
 
 Data flow MVP: **Static** — MDX files → Server Components. No DB. Contact via `mailto:` + external links.
 
-`lib/projects.ts` loads and orders Projects. `lib/project-rules.ts` derives the shared display values and chooses Featured by Project order. The server passes the derived view to the interactive Projects grid.
+`lib/projects.ts` loads and orders Projects. `lib/project-rules.ts` derives the shared display values and chooses Featured by Project order. The server passes the derived card views to the interactive Projects grid.
 
 Phase 2: add PG + Drizzle + Route Handlers for guestbook/views (opt-in).
 

@@ -13,7 +13,7 @@ const project = {
 const personalProject = { ...project, order: 12, type: "personal", year: "2026", links: {} };
 
 test("derives the Commercial display with an Employer and a website", () => {
-  const { number, typeLabel, caseStudyMeta, cardMeta, links } = deriveProjectDisplay({
+  const { card, caseStudy } = deriveProjectDisplay({
     ...project,
     order: 1,
     type: "commercial",
@@ -22,24 +22,24 @@ test("derives the Commercial display with an Employer and a website", () => {
     links: { website: "https://example.com" },
   });
 
-  assert.equal(number, "[01]");
-  assert.equal(typeLabel, "Commercial");
-  assert.equal(caseStudyMeta, "Commercial · Anthill · 2024");
-  assert.equal(cardMeta, "Anthill · 2024");
-  assert.deepEqual(links, [{ label: "Website", url: "https://example.com" }]);
+  assert.equal(card.number, "[01]");
+  assert.equal(card.typeLabel, "Commercial");
+  assert.equal(caseStudy.meta, "Commercial · Anthill · 2024");
+  assert.equal(card.meta, "Anthill · 2024");
+  assert.deepEqual(caseStudy.links, [{ label: "Website", url: "https://example.com" }]);
 });
 
 test("derives the Personal display without an Employer or links", () => {
-  const { number, typeLabel, caseStudyMeta, cardMeta, links } = deriveProjectDisplay(personalProject);
-  assert.equal(number, "[12]");
-  assert.equal(typeLabel, "Personal");
-  assert.equal(caseStudyMeta, "Personal · 2026");
-  assert.equal(cardMeta, "2026");
-  assert.deepEqual(links, []);
+  const { card, caseStudy } = deriveProjectDisplay(personalProject);
+  assert.equal(card.number, "[12]");
+  assert.equal(card.typeLabel, "Personal");
+  assert.equal(caseStudy.meta, "Personal · 2026");
+  assert.equal(card.meta, "2026");
+  assert.deepEqual(caseStudy.links, []);
 });
 
 test("puts the website before individually labelled GitHub repositories", () => {
-  const { links } = deriveProjectDisplay({
+  const { caseStudy } = deriveProjectDisplay({
     ...personalProject,
     links: {
       website: "https://example.com",
@@ -50,7 +50,7 @@ test("puts the website before individually labelled GitHub repositories", () => 
     },
   });
 
-  assert.deepEqual(links, [
+  assert.deepEqual(caseStudy.links, [
     { label: "Website", url: "https://example.com" },
     { label: "GitHub — app", url: "https://github.com/example/app" },
     { label: "GitHub — api", url: "https://github.com/example/api" },
@@ -58,11 +58,11 @@ test("puts the website before individually labelled GitHub repositories", () => 
 });
 
 test("lists only the GitHub repositories when there is no website", () => {
-  const { links } = deriveProjectDisplay({
+  const { caseStudy } = deriveProjectDisplay({
     ...personalProject,
     links: { github: [{ label: "app", url: "https://github.com/example/app" }] },
   });
-  assert.deepEqual(links, [{ label: "GitHub — app", url: "https://github.com/example/app" }]);
+  assert.deepEqual(caseStudy.links, [{ label: "GitHub — app", url: "https://github.com/example/app" }]);
 });
 
 const projects = [

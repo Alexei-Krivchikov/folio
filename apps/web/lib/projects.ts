@@ -3,7 +3,7 @@ import { findNextProject, sortProjects } from "./project-rules";
 
 export type { Project };
 
-export { deriveProjectDisplay, findFeaturedProject, type ProjectDisplay } from "./project-rules";
+export { deriveProjectDisplay, findFeaturedProject, type ProjectCardDisplay } from "./project-rules";
 
 export function getProjects(): Project[] {
   return sortProjects(allProjects);
