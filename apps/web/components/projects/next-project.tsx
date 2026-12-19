@@ -1,12 +1,14 @@
 import { HudLabel } from "@folio/ui";
 import Link from "next/link";
-import { formatProjectNumber, type Project } from "@/lib/projects";
+import { deriveProjectDisplay, type Project } from "@/lib/projects";
 import { projectCoverTransitionName } from "@/lib/view-transition";
 import { ProjectCover } from "./project-cover";
 
 const NEXT_COVER_SIZES = "(min-width: 1072px) 976px, calc(100vw - 48px)";
 
 export function NextProject({ project }: { project: Project }) {
+  const { card } = deriveProjectDisplay(project);
+
   return (
     <nav aria-label="Next project" className="mt-16 border-t border-border pt-8">
       <HudLabel as="p">[ Next project ]</HudLabel>
@@ -23,7 +25,7 @@ export function NextProject({ project }: { project: Project }) {
         />
         <div className="flex items-center justify-between gap-4 p-6">
           <div>
-            <p className="font-mono text-sm text-muted">{formatProjectNumber(project.order)}</p>
+            <p className="font-mono text-sm text-muted">{card.number}</p>
             <p className="mt-2 text-2xl font-semibold text-foreground md:text-3xl">{project.name}</p>
           </div>
           <span

@@ -43,10 +43,12 @@ components/
 content/projects/*.mdx   # 3 Case studies (static)
 content-collections.ts   # projects collection + zod frontmatter schema
 lib/
-  after-first-paint.ts og-fonts.ts projects.ts sections.ts site.ts view-transition.ts
+  after-first-paint.ts og-fonts.ts project-rules.ts projects.ts sections.ts site.ts view-transition.ts
 ```
 
 Data flow MVP: **Static** — MDX files → Server Components. No DB. Contact via `mailto:` + external links.
+
+`lib/projects.ts` loads and orders Projects. `lib/project-rules.ts` derives the shared display values and chooses Featured by Project order. The server passes the derived card views to the interactive Projects grid.
 
 Phase 2: add PG + Drizzle + Route Handlers for guestbook/views (opt-in).
 

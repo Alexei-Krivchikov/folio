@@ -1,20 +1,17 @@
+import type { Project } from "content-collections";
 import type { ProjectLinks, ProjectType } from "./project-schema";
 
-export type ProjectLink = { label: string; url: string };
-
-type ProjectMeta = {
-  type: ProjectType;
-  year: string;
-  employer?: string;
-};
-
-export const projectTypeLabel: Record<ProjectType, string> = {
+const projectTypeLabel: Record<ProjectType, string> = {
   commercial: "Commercial",
   personal: "Personal",
 };
 
 export function sortProjects<T extends { order: number }>(projects: readonly T[]): T[] {
   return [...projects].sort((a, b) => a.order - b.order);
+}
+
+export function findFeaturedProject<T extends { order: number }>(projects: readonly T[]): T | undefined {
+  return sortProjects(projects)[0];
 }
 
 export function findNextProject<T extends { slug: string; order: number }>(
@@ -27,23 +24,41 @@ export function findNextProject<T extends { slug: string; order: number }>(
   return ordered[(index + 1) % ordered.length];
 }
 
-export function formatProjectNumber(order: number): string {
-  return `[${String(order).padStart(2, "0")}]`;
-}
-
-export function getProjectLinks(project: { links: ProjectLinks }): ProjectLink[] {
-  const github = (project.links.github ?? []).map((repo) => ({
+function getProjectLinks({ website, github }: ProjectLinks) {
+  const repositories = (github ?? []).map((repo) => ({
     label: `GitHub — ${repo.label}`,
     url: repo.url,
   }));
-  return project.links.website ? [{ label: "Website", url: project.links.website }, ...github] : github;
+  return website ? [{ label: "Website", url: website }, ...repositories] : repositories;
 }
 
-export function formatProjectMeta(project: ProjectMeta): string {
-  const type = projectTypeLabel[project.type];
-  return [project.employer ? `${type} · ${project.employer}` : type, project.year].join(" · ");
+export function deriveProjectDisplay(
+  project: Pick<
+    Project,
+    "slug" | "name" | "type" | "summary" | "stack" | "cover" | "order" | "employer" | "year" | "links"
+  >,
+) {
+  const { slug, name, type, summary, stack, cover, order, employer, year, links } = project;
+  const typeLabel = projectTypeLabel[type];
+  const cardMeta = [employer, year].filter(Boolean).join(" · ");
+
+  return {
+    card: {
+      slug,
+      name,
+      type,
+      summary,
+      stack,
+      cover,
+      number: `[${String(order).padStart(2, "0")}]`,
+      typeLabel,
+      meta: cardMeta,
+    },
+    caseStudy: {
+      meta: `${typeLabel} · ${cardMeta}`,
+      links: getProjectLinks(links),
+    },
+  };
 }
 
-export function formatProjectCardMeta(project: Pick<ProjectMeta, "employer" | "year">): string {
-  return [project.employer, project.year].filter(Boolean).join(" · ");
-}
+export type ProjectCardDisplay = ReturnType<typeof deriveProjectDisplay>["card"];

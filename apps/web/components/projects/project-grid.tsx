@@ -7,32 +7,27 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import { usePrefersReducedMotion } from "@/components/motion/use-prefers-reduced-motion";
 import { fadeUpVariants, liftOnHover, staggerVariants, viewportOnce } from "@/components/motion/variants";
+import type { ProjectCardDisplay } from "@/lib/projects";
 import { sectionIndex } from "@/lib/sections";
 import { projectCoverTransitionName } from "@/lib/view-transition";
-
-export type ProjectCard = {
-  slug: string;
-  number: string;
-  name: string;
-  type: "commercial" | "personal";
-  typeLabel: string;
-  meta: string;
-  summary: string;
-  stack: string[];
-  cover: string;
-};
 
 const MAX_TAGS = 4;
 
 const FEATURED_SIZES = "(min-width: 1024px) 440px, calc(100vw - 48px)";
 const REGULAR_SIZES = "(min-width: 1024px) 476px, (min-width: 768px) calc((100vw - 72px) / 2), calc(100vw - 48px)";
 
-const TYPE_STYLES: Record<ProjectCard["type"], string> = {
+const TYPE_STYLES: Record<ProjectCardDisplay["type"], string> = {
   commercial: "border-accent/40 bg-accent/10 text-accent",
   personal: "border-border bg-foreground/5 text-muted",
 };
 
-export function ProjectGrid({ projects }: { projects: ProjectCard[] }) {
+export function ProjectGrid({
+  cards,
+  featuredSlug,
+}: {
+  cards: ProjectCardDisplay[];
+  featuredSlug: string | undefined;
+}) {
   const reduced = usePrefersReducedMotion();
   const section = staggerVariants(reduced, { staggerChildren: 0.12 });
   const fadeUp = fadeUpVariants(reduced, { y: 24, duration: 0.5 });
@@ -49,8 +44,8 @@ export function ProjectGrid({ projects }: { projects: ProjectCard[] }) {
       </motion.div>
 
       <ul className="mt-10 grid gap-6 md:grid-cols-2">
-        {projects.map((project, index) => {
-          const featured = index === 0;
+        {cards.map((project) => {
+          const featured = project.slug === featuredSlug;
           const tags = project.stack.slice(0, MAX_TAGS);
           const hiddenTags = project.stack.length - tags.length;
 
