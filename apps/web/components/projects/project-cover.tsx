@@ -1,9 +1,8 @@
 import { cn } from "@folio/ui";
 import Image from "next/image";
 import { ViewTransition } from "react";
+import { PROJECT_ARTICLE_IMAGE_SIZES } from "@/components/projects/project-article-layout";
 import type { Project } from "@/lib/projects";
-
-export const PROJECT_ARTICLE_IMAGE_SIZES = "(min-width: 1072px) 976px, calc(100vw - 48px)";
 
 const coverVariants = {
   card: {

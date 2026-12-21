@@ -5,9 +5,9 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import { usePrefersReducedMotion } from "@/components/motion/use-prefers-reduced-motion";
 import { fadeUpVariants, liftOnHover, staggerVariants, viewportOnce } from "@/components/motion/variants";
+import { ProjectCover } from "@/components/projects/project-cover";
 import type { ProjectCardDisplay } from "@/lib/projects";
 import { sectionIndex } from "@/lib/sections";
-import { ProjectCover } from "./project-cover";
 
 const MAX_TAGS = 4;
 

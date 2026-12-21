@@ -6,7 +6,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ComponentProps } from "react";
 import { NextProject } from "@/components/projects/next-project";
-import { PROJECT_ARTICLE_IMAGE_SIZES, ProjectCover } from "@/components/projects/project-cover";
+import { PROJECT_ARTICLE_IMAGE_SIZES } from "@/components/projects/project-article-layout";
+import { ProjectCover } from "@/components/projects/project-cover";
 import { deriveProjectDisplay, getNextProject, getProject, getProjects } from "@/lib/projects";
 import { createMetadata } from "@/lib/site";
 
