@@ -12,12 +12,13 @@ void main() {
 `;
 
 const silk = { radius: 0.067, force: 0.31, curl: 19, decay: 3.25, light: 0.87 };
-const SIMULATION_SIZE = 156;
+const SIMULATION_SIZES = { full: 156, reduced: 104 } as const;
 const SMOKE_SCALE = 5;
 const PRESSURE_ITERATIONS = 14;
 export const DISSIPATION_MS = (7 / silk.decay) * 1000;
 
 export type Point = [number, number];
+export type FluidQuality = keyof typeof SIMULATION_SIZES;
 
 type FluidStep = {
   from: Point;
@@ -45,7 +46,8 @@ void main(){
  float h=clamp(dot(q,delta)/max(dot(delta,delta),0.0001),0.,1.);
  vec2 d=(q-h*delta)*px.y;
  float travel=length(delta)/emissionScale;
- float ink=exp(-dot(d,d)/(radius*radius))*min(1.,travel*0.4)*emissionScale;
+ float shape=exp(-dot(d,d)/(radius*radius))*min(1.,travel*0.4);
+ float ink=shape*emissionScale;
  vec2 back=uv-dt*texture(velocity,uv).xy*px;
 `;
 
@@ -134,7 +136,7 @@ function createFluid(canvas: HTMLCanvasElement, host: HTMLElement) {
   }
   const advect = createPass(`
  vec2 v=V(back).xy*exp(-2.2*dt);
- v+=2.3*force*ink*delta/max(dt,0.012);
+ v+=2.3*force*ink*delta/max(dt,0.001);
  frag=vec4(clamp(v,vec2(-420.),vec2(420.)),0.,1.);`);
   const curl = createPass("frag=vec4(0.5*(r.y-l.y-t.x+b.x),0.,0.,1.);");
   const swirl = createPass(`
@@ -153,7 +155,7 @@ function createFluid(canvas: HTMLCanvasElement, host: HTMLElement) {
  vec3 prev=V(back).rgb*exp(-decay*dt);
  float hue=0.5+0.5*sin(phase*6.+d.x*36.+d.y*20.);
  vec3 tint=mix(mix(red,orange,min(1.,hue*2.)),gold,max(0.,hue*2.-1.));
- vec3 dye=prev+ink*dyeScale*tint*min(0.68,0.19*travel+dt*4./emissionScale);
+ vec3 dye=prev+shape*dyeScale*tint*min(0.68,0.19*travel+dt*4./emissionScale);
  frag=vec4(dye/max(1.,dye.r/1.85),1.);`);
   const display = createPass(`
  vec3 c=V(uv).rgb;
@@ -174,10 +176,15 @@ function createFluid(canvas: HTMLCanvasElement, host: HTMLElement) {
     renderer.bindFramebuffer();
     gl.clear(gl.COLOR_BUFFER_BIT);
   }
+  let quality: FluidQuality = "full";
+  function hostSize(): [number, number] {
+    return [Math.max(1, host.clientWidth), Math.max(1, host.clientHeight)];
+  }
   function resize(w: number, h: number) {
     renderer.setSize(w, h);
-    const ny = Math.max(1, Math.round((SIMULATION_SIZE * h) / Math.max(w, h)));
-    const nx = Math.max(1, Math.round((SIMULATION_SIZE * w) / Math.max(w, h)));
+    const simulationSize = SIMULATION_SIZES[quality];
+    const ny = Math.max(1, Math.round((simulationSize * h) / Math.max(w, h)));
+    const nx = Math.max(1, Math.round((simulationSize * w) / Math.max(w, h)));
     u.px.value = [1 / nx, 1 / ny];
     for (const buffer of simulationTargets) buffer.setSize(nx, ny);
     for (const buffer of smokeTargets) buffer.setSize(nx * SMOKE_SCALE, ny * SMOKE_SCALE);
@@ -189,17 +196,21 @@ function createFluid(canvas: HTMLCanvasElement, host: HTMLElement) {
     }
     reset();
   }
-  let width = Math.max(1, host.clientWidth);
-  let height = Math.max(1, host.clientHeight);
+  let [width, height] = hostSize();
   resize(width, height);
   return {
     reset,
     dispose() {
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     },
+    setQuality(next: FluidQuality) {
+      if (next === quality) return;
+      quality = next;
+      [width, height] = hostSize();
+      resize(width, height);
+    },
     step({ from, to, dt, phase, emissionScale, dyeScale }: FluidStep) {
-      const w = Math.max(1, host.clientWidth);
-      const h = Math.max(1, host.clientHeight);
+      const [w, h] = hostSize();
       const resized = w !== width || h !== height;
       if (resized) {
         resize(w, h);
