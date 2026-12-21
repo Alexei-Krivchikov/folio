@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** resolved
+**Status:** claimed
 
 ## What to build
 
@@ -20,6 +20,8 @@ Replace Aurora with a single Fluid Cursor behind the home page content. Play an 
 - [x] Run browser scenarios 1 and 2 at 1440 px, including a fast reversal and a slow curve. Record observations against the pinned prototypes and any gaps in Comments.
 
 ## Comments
+
+Awaiting the owner's visual review before closing this ticket.
 
 Verified browser scenarios 1 and 2 in a local production build with Chrome on Windows, using an isolated Playwright session at 1440 × 900. The opening run sampled around 165 frames per second. Compared with desktop B (`/?variant=B`) at the same viewport and mobile B (`/?mobile=B`, the inner preview route) at 390 × 844, both from `9735248`.
 
