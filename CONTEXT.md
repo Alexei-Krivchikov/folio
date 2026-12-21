@@ -31,7 +31,7 @@ The one dominant visual piece of the Hero that a visitor sees in the first secon
 _Avoid_: hero effect, hero animation, wow element
 
 **Fluid Cursor**:
-The warm smoke trail behind the home page content. It follows the pointer on desktop and draws a vortex on its own in the mobile Hero.
+The warm smoke trail behind the Hero content. On desktop it follows the pointer inside the Hero and plays an automatic vortex while the pointer rests; on touch devices it plays the automatic vortex on its own.
 
 **Poster**:
 The static gradient shown in the Hero when motion is disabled or unavailable. It stays hidden when the Fluid Cursor trail fades between movements.

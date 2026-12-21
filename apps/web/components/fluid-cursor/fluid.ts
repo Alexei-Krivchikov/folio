@@ -12,6 +12,9 @@ void main() {
 `;
 
 const silk = { radius: 0.067, force: 0.31, curl: 19, decay: 3.25, light: 0.87 };
+const SIMULATION_SIZE = 156;
+const SMOKE_SCALE = 5;
+const PRESSURE_ITERATIONS = 14;
 export const DISSIPATION_MS = (7 / silk.decay) * 1000;
 
 export type Point = [number, number];
@@ -50,7 +53,7 @@ export function mountFluid(canvas: HTMLCanvasElement, host: HTMLElement) {
   const context = canvas.getContext("webgl2", { alpha: true, antialias: false });
   if (!context?.getExtension("EXT_color_buffer_float")) {
     context?.getExtension("WEBGL_lose_context")?.loseContext();
-    return;
+    throw new Error("Cannot initialize Fluid Cursor WebGL2");
   }
   try {
     return createFluid(canvas, host);
@@ -77,7 +80,7 @@ function createFluid(canvas: HTMLCanvasElement, host: HTMLElement) {
       minFilter: gl.LINEAR,
       magFilter: gl.LINEAR,
     });
-  function pair() {
+  function createPair() {
     return {
       read: target(),
       write: target(),
@@ -86,14 +89,14 @@ function createFluid(canvas: HTMLCanvasElement, host: HTMLElement) {
       },
     };
   }
-  const flow = pair(),
-    smoke = pair(),
-    pressure = pair(),
-    tmp = target();
+  const flow = createPair(),
+    smoke = createPair(),
+    pressure = createPair(),
+    aux = target();
   const u = {
     field: { value: flow.read.texture },
     velocity: { value: flow.read.texture },
-    aux: { value: tmp.texture },
+    aux: { value: aux.texture },
     px: { value: [0, 0] },
     startPoint: { value: [0, 0] },
     endPoint: { value: [0, 0] },
@@ -111,7 +114,7 @@ function createFluid(canvas: HTMLCanvasElement, host: HTMLElement) {
     orange: { value: color("--accent") },
     red: { value: color("--accent-to") },
   };
-  function pass(body: string) {
+  function createPass(body: string) {
     const program = new Program(gl, {
       vertex,
       fragment: `${header + body}}`,
@@ -129,37 +132,37 @@ function createFluid(canvas: HTMLCanvasElement, host: HTMLElement) {
       renderer.render({ scene, target: destination });
     };
   }
-  const advect = pass(`
+  const advect = createPass(`
  vec2 v=V(back).xy*exp(-2.2*dt);
  v+=2.3*force*ink*delta/max(dt,0.012);
  frag=vec4(clamp(v,vec2(-420.),vec2(420.)),0.,1.);`);
-  const curl = pass("frag=vec4(0.5*(r.y-l.y-t.x+b.x),0.,0.,1.);");
-  const swirl = pass(`
+  const curl = createPass("frag=vec4(0.5*(r.y-l.y-t.x+b.x),0.,0.,1.);");
+  const swirl = createPass(`
  vec2 n=0.5*vec2(abs(t.x)-abs(b.x),abs(l.x)-abs(r.x));
  vec2 v=texture(velocity,uv).xy+dt*spin*n/(length(n)+0.001)*V(uv).x;
  frag=vec4(clamp(v,vec2(-450.),vec2(450.)),0.,1.);`);
-  const divergence = pass(`
+  const divergence = createPass(`
  if(uv.x<px.x) l.x=-V(uv).x;
  if(uv.x>1.-px.x) r.x=-V(uv).x;
  if(uv.y<px.y) b.y=-V(uv).y;
  if(uv.y>1.-px.y) t.y=-V(uv).y;
  frag=vec4(0.5*(r.x-l.x+t.y-b.y),0.,0.,1.);`);
-  const solve = pass("frag=vec4((l.x+r.x+b.x+t.x-texture(aux,uv).x)*0.25,0.,0.,1.);");
-  const project = pass("frag=vec4(texture(velocity,uv).xy-vec2(r.x-l.x,t.x-b.x)*0.5,0.,1.);");
-  const dye = pass(`
+  const solve = createPass("frag=vec4((l.x+r.x+b.x+t.x-texture(aux,uv).x)*0.25,0.,0.,1.);");
+  const project = createPass("frag=vec4(texture(velocity,uv).xy-vec2(r.x-l.x,t.x-b.x)*0.5,0.,1.);");
+  const dye = createPass(`
  vec3 prev=V(back).rgb*exp(-decay*dt);
  float hue=0.5+0.5*sin(phase*6.+d.x*36.+d.y*20.);
  vec3 tint=mix(mix(red,orange,min(1.,hue*2.)),gold,max(0.,hue*2.-1.));
  vec3 dye=prev+ink*dyeScale*tint*min(0.68,0.19*travel+dt*4./emissionScale);
  frag=vec4(dye/max(1.,dye.r/1.85),1.);`);
-  const display = pass(`
+  const display = createPass(`
  vec3 c=V(uv).rgb;
  vec2 slope=vec2(r.x-l.x,t.x-b.x);
  vec3 normal=normalize(vec3(slope,0.065));
  float sheen=pow(max(0.,dot(normal,normalize(vec3(0.48,-0.65,0.6)))),5.);
  vec3 rgb=(1.-exp(-c*0.92))*(0.62+0.38*normal.z)+gold*sheen*min(0.48,c.x*1.4);
  frag=vec4(background+rgb*light,1.);`);
-  const simulationTargets = [flow.read, flow.write, pressure.read, pressure.write, tmp];
+  const simulationTargets = [flow.read, flow.write, pressure.read, pressure.write, aux];
   const smokeTargets = [smoke.read, smoke.write];
   const targets = [...simulationTargets, ...smokeTargets];
 
@@ -173,11 +176,11 @@ function createFluid(canvas: HTMLCanvasElement, host: HTMLElement) {
   }
   function resize(w: number, h: number) {
     renderer.setSize(w, h);
-    const ny = Math.max(1, Math.round((156 * h) / Math.max(w, h)));
-    const nx = Math.max(1, Math.round((156 * w) / Math.max(w, h)));
+    const ny = Math.max(1, Math.round((SIMULATION_SIZE * h) / Math.max(w, h)));
+    const nx = Math.max(1, Math.round((SIMULATION_SIZE * w) / Math.max(w, h)));
     u.px.value = [1 / nx, 1 / ny];
     for (const buffer of simulationTargets) buffer.setSize(nx, ny);
-    for (const buffer of smokeTargets) buffer.setSize(nx * 5, ny * 5);
+    for (const buffer of smokeTargets) buffer.setSize(nx * SMOKE_SCALE, ny * SMOKE_SCALE);
     for (const buffer of targets) {
       renderer.bindFramebuffer(buffer);
       if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
@@ -197,17 +200,18 @@ function createFluid(canvas: HTMLCanvasElement, host: HTMLElement) {
     step({ from, to, dt, phase, emissionScale, dyeScale }: FluidStep) {
       const w = Math.max(1, host.clientWidth);
       const h = Math.max(1, host.clientHeight);
-      if (w !== width || h !== height) {
+      const resized = w !== width || h !== height;
+      if (resized) {
         resize(w, h);
         width = w;
         height = h;
-        from = to;
       }
+      const start = resized ? to : from;
       u.emissionScale.value = emissionScale;
       u.dyeScale.value = dyeScale;
       u.dt.value = dt;
       u.phase.value = phase;
-      u.startPoint.value = from;
+      u.startPoint.value = start;
       u.endPoint.value = to;
       u.radius.value = silk.radius * Math.min(1, width / height);
       u.force.value = silk.force;
@@ -216,11 +220,11 @@ function createFluid(canvas: HTMLCanvasElement, host: HTMLElement) {
       u.light.value = silk.light;
       advect(flow.read, flow.write);
       flow.swap();
-      curl(flow.read, tmp);
-      swirl(tmp, flow.write);
+      curl(flow.read, aux);
+      swirl(aux, flow.write);
       flow.swap();
-      divergence(flow.read, tmp);
-      for (let i = 0; i < 14; i++) {
+      divergence(flow.read, aux);
+      for (let i = 0; i < PRESSURE_ITERATIONS; i++) {
         solve(pressure.read, pressure.write);
         pressure.swap();
       }

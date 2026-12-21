@@ -1,6 +1,6 @@
 # ADR 0009 — Fluid Cursor as the home page Signature moment
 
-Status: Accepted, pending implementation
+Status: Accepted
 
 ## Context
 

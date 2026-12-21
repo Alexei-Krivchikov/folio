@@ -28,7 +28,6 @@ function manualDyeScale(from: Point, to: Point, moveSeconds: number, width: numb
 
 export function FluidCursorHero() {
   const host = useRef<HTMLDivElement>(null);
-  const initialInput = useRef(false);
   const passes = useRef(0);
   const reduced = usePrefersReducedMotion();
   const [unavailable, setUnavailable] = useState(false);
@@ -46,13 +45,13 @@ export function FluidCursorHero() {
 
     const layer = hostElement;
     const canvas = document.createElement("canvas");
-    let fluid: ReturnType<typeof mountFluid>;
+    let fluid: ReturnType<typeof mountFluid> | undefined;
     let cancelled = false;
     let frame = 0;
     let repeatTimer = 0;
     let heroVisible = false;
     let mirror = false;
-    let repeatAt = passes.current || initialInput.current ? performance.now() + REPEAT_DELAY_MS : 0;
+    let repeatAt = 0;
     let lastFrame: number | undefined;
     let vortexStart: number | undefined;
     let point: Point | undefined;
@@ -60,9 +59,9 @@ export function FluidCursorHero() {
     let pointerOutside = false;
     let lastMove = 0;
     let previousMove = 0;
-    let fadeMs = 0;
+    let dissipationMs = 0;
 
-    function clear() {
+    function stop() {
       cancelAnimationFrame(frame);
       frame = 0;
       lastFrame = vortexStart = undefined;
@@ -79,7 +78,7 @@ export function FluidCursorHero() {
     }
 
     function fail() {
-      clear();
+      stop();
       dispose();
       setUnavailable(true);
     }
@@ -95,9 +94,9 @@ export function FluidCursorHero() {
       if (vortexStart !== undefined) {
         const elapsed = now - vortexStart;
         const progress = Math.max(0, Math.min(1, elapsed / VORTEX_MS));
-        if (elapsed >= VORTEX_MS + fadeMs) {
+        if (elapsed >= VORTEX_MS + dissipationMs) {
           repeatAt = performance.now() + REPEAT_DELAY_MS;
-          clear();
+          stop();
           scheduleVortex();
           return;
         }
@@ -105,8 +104,8 @@ export function FluidCursorHero() {
         phase = 0.26 + progress * 0.52;
         emission = dt * 30;
       }
-      if (!point || (vortexStart === undefined && now - lastMove >= fadeMs)) {
-        clear();
+      if (!point || (vortexStart === undefined && now - lastMove >= dissipationMs)) {
+        stop();
         return;
       }
 
@@ -145,7 +144,7 @@ export function FluidCursorHero() {
 
     function beginVortex() {
       if (!heroVisible || document.hidden) return;
-      clear();
+      stop();
       vortexStart = performance.now();
       mirror = passes.current % 2 === 1;
       passes.current++;
@@ -155,7 +154,7 @@ export function FluidCursorHero() {
     function pause() {
       window.clearTimeout(repeatTimer);
       if (vortexStart !== undefined) repeatAt = performance.now() + REPEAT_DELAY_MS;
-      clear();
+      stop();
     }
 
     function move(event: PointerEvent) {
@@ -169,12 +168,11 @@ export function FluidCursorHero() {
       }
       const next: Point = [x, y];
       const now = performance.now();
-      if (!frame || pointerOutside || vortexStart !== undefined || now - lastMove >= fadeMs) {
+      if (!frame || pointerOutside || vortexStart !== undefined || now - lastMove >= dissipationMs) {
         previous = next;
         previousMove = now;
       }
       pointerOutside = false;
-      initialInput.current = true;
       vortexStart = undefined;
       point = next;
       lastMove = now;
@@ -212,11 +210,7 @@ export function FluidCursorHero() {
         const renderer = await import("./fluid");
         if (cancelled) return;
         fluid = renderer.mountFluid(canvas, layer);
-        if (!fluid) {
-          fail();
-          return;
-        }
-        fadeMs = renderer.DISSIPATION_MS;
+        dissipationMs = renderer.DISSIPATION_MS;
         canvas.addEventListener("webglcontextlost", fail);
         layer.append(canvas);
         if (point) frame = requestAnimationFrame(tick);
@@ -233,14 +227,18 @@ export function FluidCursorHero() {
       hero.removeEventListener("pointermove", move, true);
       hero.removeEventListener("pointerleave", leave);
       document.removeEventListener("visibilitychange", visibilityChanged);
-      clear();
+      stop();
       dispose();
     };
   }, [reduced]);
 
   return (
     <Hero posterVisible={unavailable}>
-      <div ref={host} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" />
+      <div
+        ref={host}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 [-webkit-mask-image:linear-gradient(to_bottom,#000_88%,transparent_100%)] [mask-image:linear-gradient(to_bottom,#000_88%,transparent_100%)]"
+      />
     </Hero>
   );
 }
