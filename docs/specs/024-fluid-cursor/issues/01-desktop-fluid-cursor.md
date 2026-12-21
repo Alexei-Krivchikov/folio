@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** claimed
+**Status:** resolved
 
 ## What to build
 
@@ -35,3 +35,5 @@ Verified browser scenarios 1 and 2 in a local production build with Chrome on Wi
 Follow-up after visual review. Chrome at 1904 × 910 reproduced the warm gradient at full opacity during a delayed graphics load and its disappearance on startup. Repeated the delay and release in development and production after the fix. The Hero stayed dark while loading and on startup, with the heading and Projects bounds unchanged. Verified the fallback Poster in the production build with reduced motion, a blocked graphics chunk and forced WebGL context loss. The simulated immediate chunk abort in the development server did not settle the import. Production handled the same abort.
 
 Follow-up after visual review. At 1440 × 900 in Chrome, a sweep over Experience produced 21 draw calls before the fix and zero after it. With the Hero partially visible, the canvas and Hero ended at the same viewport coordinate and the active trail stayed above Projects. Scrolling to Contact stopped both drawing and repeats even with pointer motion. Returning to the Hero with the keyboard resumed the vortex once its pause elapsed.
+
+Owner visual review approved the desktop effect after the experimental 024-02 emission normalization was reverted in `3301c34 fix(web): restore Fluid Cursor prototype trail`. Closed together with 024-03 verification.

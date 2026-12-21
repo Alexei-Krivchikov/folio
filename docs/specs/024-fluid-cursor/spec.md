@@ -1,6 +1,6 @@
 # Spec 024 — Fluid Cursor
 
-Status: ready-for-agent
+Status: Done
 
 ## Problem Statement
 
@@ -37,7 +37,7 @@ Replace Aurora with a warm smoke trail behind the Hero content. Open with a vort
 - Use the existing fine-pointer and hover capability rule for desktop interaction. On arrival play an automatic vortex while the Hero is visible. The first pointer movement inside the Hero cancels automatic input immediately, including during startup. Seed the live trail at the pointer without drawing a connecting line from the vortex. Restart the automatic vortex three seconds after the last pointer movement. The pointer trail fades during that interval. When the vortex runs uninterrupted, wait three seconds after it dissipates before repeating. Mirror each successive automatic pass.
 - On desktop, moving outside the Hero stops adding dye. After about two seconds without input, clear the trail and stop drawing. Leave the dark background visible. Scroll the Hero out of view to clear the trail, stop drawing and cancel any pending repeat. When the Hero returns, start the next vortex after any remaining pause. The first pointer movement inside the Hero seeds a fresh trail. A resting effect is distinct from a failed effect.
 - On mobile, use automatic input only. Match the selected inward spiral behind the name. The reference draws for about 3.2 seconds, dissipates for about 2.15 seconds, then pauses for 1.8–2.9 seconds. Subsequent passes mirror direction and vary vertical placement slightly. Stop drawing and cancel pending repeats when the Hero leaves view. Resume when it returns. Preserve native scrolling.
-- Drive motion by elapsed time at the browser's frame cadence. Apply no fixed FPS cap. Keep smoke emission consistent across refresh rates. Pause drawing and scheduled passes while the tab is hidden. Re-evaluate visibility and motion preferences on return. Release graphics resources, listeners and timers on departure.
+- Drive motion by elapsed time at the browser's frame cadence. Apply no fixed FPS cap. Keep motion timing and smoke emission aligned with the pinned reference across refresh rates, including its cadence-dependent density as accepted in 024-03. Pause drawing and scheduled passes while the tab is hidden. Re-evaluate visibility and motion preferences on return. Release graphics resources, listeners and timers on departure.
 - On sustained slow rendering, lower simulation resolution first. If performance remains poor at reduced quality, stop and show the Poster. Measure active rendering after warm-up, excluding deliberate pauses. Calibrate and record thresholds using browser evidence during implementation. ADR 0009 sets the order of degradation without prescribing a numeric cutoff.
 - Use the shared dark background from first paint while the renderer loads. Reserve the gradient Poster for visitors whose effect is disabled or unavailable. Skip the effect with reduced motion enabled. Respond to preference changes in both directions. Preserve the Poster with JavaScript disabled, failed loading, missing WebGL2 or required floating-point rendering support, graphics initialization failure or context loss. Keep navigation and content available throughout.
 
