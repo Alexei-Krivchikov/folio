@@ -46,8 +46,7 @@ void main(){
  float h=clamp(dot(q,delta)/max(dot(delta,delta),0.0001),0.,1.);
  vec2 d=(q-h*delta)*px.y;
  float travel=length(delta)/emissionScale;
- float shape=exp(-dot(d,d)/(radius*radius))*min(1.,travel*0.4);
- float ink=shape*emissionScale;
+ float ink=exp(-dot(d,d)/(radius*radius))*min(1.,travel*0.4)*emissionScale;
  vec2 back=uv-dt*texture(velocity,uv).xy*px;
 `;
 
@@ -136,7 +135,7 @@ function createFluid(canvas: HTMLCanvasElement, host: HTMLElement) {
   }
   const advect = createPass(`
  vec2 v=V(back).xy*exp(-2.2*dt);
- v+=2.3*force*ink*delta/max(dt,0.001);
+ v+=2.3*force*ink*delta/max(dt,0.012);
  frag=vec4(clamp(v,vec2(-420.),vec2(420.)),0.,1.);`);
   const curl = createPass("frag=vec4(0.5*(r.y-l.y-t.x+b.x),0.,0.,1.);");
   const swirl = createPass(`
@@ -155,7 +154,7 @@ function createFluid(canvas: HTMLCanvasElement, host: HTMLElement) {
  vec3 prev=V(back).rgb*exp(-decay*dt);
  float hue=0.5+0.5*sin(phase*6.+d.x*36.+d.y*20.);
  vec3 tint=mix(mix(red,orange,min(1.,hue*2.)),gold,max(0.,hue*2.-1.));
- vec3 dye=prev+shape*dyeScale*tint*min(0.68,0.19*travel+dt*4./emissionScale);
+ vec3 dye=prev+ink*dyeScale*tint*min(0.68,0.19*travel+dt*4./emissionScale);
  frag=vec4(dye/max(1.,dye.r/1.85),1.);`);
   const display = createPass(`
  vec3 c=V(uv).rgb;

@@ -9,9 +9,6 @@ import type { FluidQuality, mountFluid, Point } from "./fluid";
 const FINE_POINTER = "(pointer: fine) and (hover: hover)";
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const VORTEX_MS = 3200;
-const VORTEX_EMISSION_RATE = 30;
-const MANUAL_EMISSION_RATE = 60;
-const VORTEX_DYE_SCALE = VORTEX_EMISSION_RATE / MANUAL_EMISSION_RATE;
 const DESKTOP_REPEAT_DELAY_MS = 3000;
 const MOBILE_PAUSE_MIN_MS = 1800;
 const MOBILE_PAUSE_RANGE_MS = 1100;
@@ -144,7 +141,7 @@ export function FluidCursorHero() {
       }
 
       let phase = now / 1000;
-      let emission = dt * MANUAL_EMISSION_RATE;
+      let emission = dt * 60;
       if (vortexStart !== undefined) {
         const elapsed = now - vortexStart;
         const progress = Math.max(0, Math.min(1, elapsed / VORTEX_MS));
@@ -157,7 +154,7 @@ export function FluidCursorHero() {
         }
         point = vortexPoint(progress, variation);
         phase = 0.26 + progress * 0.52;
-        emission = dt * VORTEX_EMISSION_RATE;
+        emission = dt * 30;
       }
       if (!point || (vortexStart === undefined && now - lastMove >= dissipationMs)) {
         stop();
@@ -181,7 +178,7 @@ export function FluidCursorHero() {
                   layer.clientWidth,
                   layer.clientHeight,
                 )
-              : VORTEX_DYE_SCALE,
+              : 1,
         });
         previous = point;
         previousMove = lastMove;
