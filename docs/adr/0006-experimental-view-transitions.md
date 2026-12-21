@@ -30,4 +30,4 @@ The visual upgrade (specs 009 to 015) wants the cover of a Project card to morph
 
 ## Update
 
-The wrappers sit on three covers: the home card, the Case study header and the Next project block, with names from `projectCoverTransitionName`. To make the card a visible morph target the card entrance animation moves only on Y and no longer starts at opacity 0. Browser Back is a plain swap, not a reverse morph.
+`ProjectCover` renders the regular card, Featured card, Case study header and Next project covers. It owns their image settings and applies `ViewTransition` with the same slug-based name for a Project on every surface. The card entrance animation moves only on Y and starts fully opaque so the card is a visible morph target. Browser Back is a plain swap. The transition stays disabled under `prefers-reduced-motion`.

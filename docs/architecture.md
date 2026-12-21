@@ -43,7 +43,7 @@ components/
 content/projects/*.mdx   # 3 Case studies (static)
 content-collections.ts   # projects collection + zod frontmatter schema
 lib/
-  after-first-paint.ts og-fonts.ts project-rules.ts projects.ts sections.ts site.ts view-transition.ts
+  after-first-paint.ts og-fonts.ts project-rules.ts projects.ts sections.ts site.ts
 ```
 
 Data flow MVP: **Static** — MDX files → Server Components. No DB. Contact via `mailto:` + external links.

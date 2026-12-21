@@ -6,14 +6,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ComponentProps } from "react";
 import { NextProject } from "@/components/projects/next-project";
-import { ProjectCover } from "@/components/projects/project-cover";
+import { PROJECT_ARTICLE_IMAGE_SIZES, ProjectCover } from "@/components/projects/project-cover";
 import { deriveProjectDisplay, getNextProject, getProject, getProjects } from "@/lib/projects";
 import { createMetadata } from "@/lib/site";
-import { projectCoverTransitionName } from "@/lib/view-transition";
 
 export const dynamicParams = false;
-
-const COVER_SIZES = "(min-width: 1072px) 976px, calc(100vw - 48px)";
 
 export function generateStaticParams() {
   return getProjects().map((project) => ({ slug: project.slug }));
@@ -97,14 +94,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </ul>
         )}
 
-        <ProjectCover
-          src={project.cover}
-          name={project.name}
-          sizes={COVER_SIZES}
-          priority
-          transitionName={projectCoverTransitionName(project.slug)}
-          className="mt-10 rounded-xl"
-        />
+        <ProjectCover project={project} variant="case-study" />
 
         <div className="max-w-3xl">
           <MDXContent code={project.body} components={mdxComponents} />
@@ -120,7 +110,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                   width={image.width}
                   height={image.height}
                   quality={90}
-                  sizes={COVER_SIZES}
+                  sizes={PROJECT_ARTICLE_IMAGE_SIZES}
                   className="h-auto w-full"
                 />
               </div>
