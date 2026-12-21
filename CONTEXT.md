@@ -30,8 +30,11 @@ _Avoid_: current section, highlighted link
 The one dominant visual piece of the Hero that a visitor sees in the first seconds and that sets the impression of the whole site.
 _Avoid_: hero effect, hero animation, wow element
 
+**Fluid Cursor**:
+The warm smoke trail behind the Hero content. On desktop it follows the pointer inside the Hero and plays an automatic vortex while the pointer rests; on touch devices it plays the automatic vortex on its own.
+
 **Poster**:
-The static gradient behind the Hero's shader. It is hidden while the shader runs and shown only when the shader cannot run (reduced motion, no WebGL2, a weak device, a lost context, a failed load) or when JavaScript is off.
+The static gradient shown in the Hero when motion is disabled or unavailable. It stays hidden when the Fluid Cursor trail fades between movements.
 _Avoid_: fallback image, background image
 
 **Lab**:

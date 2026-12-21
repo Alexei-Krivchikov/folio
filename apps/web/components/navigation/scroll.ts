@@ -36,5 +36,8 @@ export function navigateToSection(lenis: Lenis | null, section: HTMLElement, has
 }
 
 export function scrollToTop(lenis: Lenis | null, { reducedMotion }: { reducedMotion: boolean }) {
+  if (window.location.hash) {
+    window.history.pushState(null, "", window.location.pathname + window.location.search);
+  }
   scrollToY(lenis, 0, { immediate: reducedMotion, behavior: reducedMotion ? "auto" : "smooth" });
 }
