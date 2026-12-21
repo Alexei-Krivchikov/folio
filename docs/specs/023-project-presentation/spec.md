@@ -1,6 +1,6 @@
 # Spec 023 — Project presentation: one cover, one derived view
 
-Status: Ready
+Status: Done
 
 ## Problem Statement
 
