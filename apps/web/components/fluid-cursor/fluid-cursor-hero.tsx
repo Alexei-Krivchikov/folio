@@ -31,13 +31,18 @@ export function FluidCursorHero() {
   const initialInput = useRef(false);
   const passes = useRef(0);
   const reduced = usePrefersReducedMotion();
-  const [ready, setReady] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
     const layer = host.current;
     const finePointer = window.matchMedia(FINE_POINTER);
     const hero = document.getElementById("hero");
-    if (!layer || !hero || reduced || !finePointer.matches) return;
+    if (!layer || !hero || reduced) return;
+    if (!finePointer.matches) {
+      setUnavailable(true);
+      return;
+    }
+    setUnavailable(false);
 
     const canvas = document.createElement("canvas");
     let fluid: ReturnType<typeof mountFluid>;
@@ -75,7 +80,7 @@ export function FluidCursorHero() {
     function fail() {
       clear();
       dispose();
-      setReady(false);
+      setUnavailable(true);
     }
 
     function tick(now: number) {
@@ -194,15 +199,17 @@ export function FluidCursorHero() {
         const renderer = await import("./fluid");
         if (cancelled) return;
         fluid = renderer.mountFluid(canvas);
-        if (!fluid) return;
+        if (!fluid) {
+          fail();
+          return;
+        }
         fadeMs = renderer.DISSIPATION_MS;
         canvas.addEventListener("webglcontextlost", fail);
         layer.append(canvas);
-        setReady(true);
         if (point) frame = requestAnimationFrame(tick);
         scheduleVortex();
       } catch {
-        fail();
+        if (!cancelled) fail();
       }
     });
 
@@ -215,14 +222,13 @@ export function FluidCursorHero() {
       document.removeEventListener("visibilitychange", visibilityChanged);
       clear();
       dispose();
-      setReady(false);
     };
   }, [reduced]);
 
   return (
     <>
       <div ref={host} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10" />
-      <Hero posterVisible={reduced || !ready} />
+      <Hero posterVisible={unavailable} />
     </>
   );
 }

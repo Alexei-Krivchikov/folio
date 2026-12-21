@@ -8,7 +8,7 @@ The Aurora shader in [spec 010](../specs/010-hero-signature-moment/spec.md) runs
 
 ## Decision
 
-Replace Aurora with one Fluid Cursor using the existing folio palette. Keep the Poster for visitors who cannot see the animation. Leave the project index and Case studies unchanged.
+Replace Aurora with one Fluid Cursor using the existing folio palette. Use the shared dark background during renderer startup and desktop idle. Keep the Poster for visitors who cannot see the animation. Leave the project index and Case studies unchanged.
 
 The visual reference is branch `prototype/fluid-cursor` at `9735248`. Desktop B — Шёлк (`/?variant=B`) sets the physics and intensity for both modes. Mobile B — Вихрь (`/?preview=B`) sets the automatic path. The preview controls belong only to the prototype.
 
