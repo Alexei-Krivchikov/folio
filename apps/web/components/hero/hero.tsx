@@ -3,6 +3,7 @@
 import { AccentText, buttonVariants, cn } from "@folio/ui";
 import { motion } from "motion/react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { usePrefersReducedMotion } from "@/components/motion/use-prefers-reduced-motion";
 import { fadeUpVariants, staggerVariants } from "@/components/motion/variants";
 import { HeroPoster } from "./hero-poster";
@@ -12,7 +13,7 @@ const RISE = 28;
 const DURATION = 0.7;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function Hero({ posterVisible }: { posterVisible: boolean }) {
+export function Hero({ posterVisible, children }: { posterVisible: boolean; children: ReactNode }) {
   const reduced = usePrefersReducedMotion();
   const container = staggerVariants(reduced, { staggerChildren: 0 });
   const headline = staggerVariants(reduced, { staggerChildren: STEP });
@@ -26,6 +27,7 @@ export function Hero({ posterVisible }: { posterVisible: boolean }) {
   return (
     <section id="hero" className="relative isolate flex min-h-svh w-full flex-col justify-center overflow-hidden">
       <HeroPoster visible={posterVisible} />
+      {children}
       <div className="mx-auto w-full max-w-5xl px-6 py-24">
         <motion.div variants={container} initial="hidden" animate="show">
           <motion.p

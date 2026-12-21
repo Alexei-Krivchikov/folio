@@ -46,21 +46,21 @@ void main(){
  vec2 back=uv-dt*texture(velocity,uv).xy*px;
 `;
 
-export function mountFluid(canvas: HTMLCanvasElement) {
+export function mountFluid(canvas: HTMLCanvasElement, host: HTMLElement) {
   const context = canvas.getContext("webgl2", { alpha: true, antialias: false });
   if (!context?.getExtension("EXT_color_buffer_float")) {
     context?.getExtension("WEBGL_lose_context")?.loseContext();
     return;
   }
   try {
-    return createFluid(canvas);
+    return createFluid(canvas, host);
   } catch (error) {
     context.getExtension("WEBGL_lose_context")?.loseContext();
     throw error;
   }
 }
 
-function createFluid(canvas: HTMLCanvasElement) {
+function createFluid(canvas: HTMLCanvasElement, host: HTMLElement) {
   const renderer = new Renderer({ canvas, webgl: 2, alpha: true, autoClear: false, dpr: 1 });
   const gl = renderer.gl;
   if (!(gl instanceof WebGL2RenderingContext)) throw new Error("Cannot initialize Fluid Cursor WebGL2");
@@ -186,8 +186,8 @@ function createFluid(canvas: HTMLCanvasElement) {
     }
     reset();
   }
-  let width = Math.max(1, innerWidth);
-  let height = Math.max(1, innerHeight);
+  let width = Math.max(1, host.clientWidth);
+  let height = Math.max(1, host.clientHeight);
   resize(width, height);
   return {
     reset,
@@ -195,8 +195,8 @@ function createFluid(canvas: HTMLCanvasElement) {
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     },
     step({ from, to, dt, phase, emissionScale, dyeScale }: FluidStep) {
-      const w = Math.max(1, innerWidth);
-      const h = Math.max(1, innerHeight);
+      const w = Math.max(1, host.clientWidth);
+      const h = Math.max(1, host.clientHeight);
       if (w !== width || h !== height) {
         resize(w, h);
         width = w;

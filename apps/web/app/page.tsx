@@ -9,7 +9,7 @@ import { Projects } from "@/components/projects/projects";
 
 export default function Page() {
   return (
-    <main className="isolate min-h-screen bg-background text-foreground">
+    <main className="min-h-screen bg-background text-foreground">
       <AnchorScroll />
       <Header />
       <FluidCursorHero />

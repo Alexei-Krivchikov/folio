@@ -13,7 +13,7 @@ Reuse the opening vortex for a hands-free mobile Hero. Keep scrolling native and
 ## Acceptance criteria
 
 - [ ] With touch input only, the visible Hero repeats mobile B (Вихрь) with the same Шёлк intensity. Draw for about 3.2 seconds, fade for about 2.15 seconds and pause for 1.8–2.9 seconds. Mirror successive passes and vary their height slightly. Swipes never draw.
-- [ ] Leaving the mobile Hero stops rendering and cancels pending repeats. Returning resumes one loop. Desktop pointer interaction continues below the Hero. Preserve the desktop three-second repeat timing and Hero visibility rules from 024-01.
+- [ ] Leaving the mobile Hero stops rendering and cancels pending repeats. Returning resumes one loop. Preserve the desktop three-second repeat timing and Hero-only rendering from 024-01.
 - [ ] Hidden tabs suspend drawing and scheduled passes. Returning checks visibility and motion preferences without a burst or duplicate loop. Leaving the home page releases graphics resources, timers and listeners.
 - [ ] Both modes use elapsed time without a fixed FPS cap. Trail density and timing remain consistent across refresh rates.
 - [ ] Measure active frames after warm-up, excluding idle time and pauses. Sustained slowdown lowers simulation resolution first. Persistent slowdown at reduced quality stops rendering and restores the Poster. Record the chosen thresholds and supporting browser measurements.
