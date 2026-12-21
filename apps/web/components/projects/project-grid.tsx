@@ -2,19 +2,14 @@
 
 import { cn, MagneticButton, SectionHeading, TiltCard, usePointerMotion } from "@folio/ui";
 import { motion } from "motion/react";
-import Image from "next/image";
 import Link from "next/link";
-import { ViewTransition } from "react";
 import { usePrefersReducedMotion } from "@/components/motion/use-prefers-reduced-motion";
 import { fadeUpVariants, liftOnHover, staggerVariants, viewportOnce } from "@/components/motion/variants";
+import { ProjectCover } from "@/components/projects/project-cover";
 import type { ProjectCardDisplay } from "@/lib/projects";
 import { sectionIndex } from "@/lib/sections";
-import { projectCoverTransitionName } from "@/lib/view-transition";
 
 const MAX_TAGS = 4;
-
-const FEATURED_SIZES = "(min-width: 1024px) 440px, calc(100vw - 48px)";
-const REGULAR_SIZES = "(min-width: 1024px) 476px, (min-width: 768px) calc((100vw - 72px) / 2), calc(100vw - 48px)";
 
 const TYPE_STYLES: Record<ProjectCardDisplay["type"], string> = {
   commercial: "border-accent/40 bg-accent/10 text-accent",
@@ -66,24 +61,7 @@ export function ProjectGrid({
                     featured && "lg:flex-row",
                   )}
                 >
-                  <ViewTransition name={projectCoverTransitionName(project.slug)}>
-                    <div
-                      className={cn(
-                        "relative aspect-video overflow-hidden border-b border-border",
-                        featured && "lg:aspect-auto lg:w-[45%] lg:shrink-0 lg:border-r lg:border-b-0",
-                      )}
-                    >
-                      <Image
-                        src={project.cover}
-                        alt={`${project.name} preview`}
-                        fill
-                        quality={90}
-                        sizes={featured ? FEATURED_SIZES : REGULAR_SIZES}
-                        priority={featured}
-                        className="object-cover object-top-left"
-                      />
-                    </div>
-                  </ViewTransition>
+                  <ProjectCover project={project} variant={featured ? "featured" : "card"} />
 
                   <div className="flex flex-1 flex-col p-6">
                     <div className="flex items-center justify-between gap-3">
