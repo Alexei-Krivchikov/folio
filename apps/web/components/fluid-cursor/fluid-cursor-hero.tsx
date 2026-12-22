@@ -167,14 +167,14 @@ export function FluidCursorHero() {
 
       try {
         const from = previous ?? point;
-        const pointerMotion = Math.max(0, 1 - idleMs / POINTER_STOP_TRANSITION_MS);
+        const trailPersistenceWeight = Math.max(0, 1 - idleMs / POINTER_STOP_TRANSITION_MS);
         fluid.step({
           from,
           to: point,
           dt,
           phase,
           emissionScale: emission,
-          persistence: manual ? 1 + (MOVING_TRAIL_PERSISTENCE - 1) * pointerMotion : 1,
+          persistence: manual ? 1 + (MOVING_TRAIL_PERSISTENCE - 1) * trailPersistenceWeight : 1,
           dyeScale: manual
             ? manualDyeScale(
                 from,
