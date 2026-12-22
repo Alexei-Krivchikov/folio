@@ -27,6 +27,7 @@ type FluidStep = {
   phase: number;
   emissionScale: number;
   dyeScale: number;
+  persistence: number;
 };
 
 const header = `#version 300 es
@@ -208,7 +209,7 @@ function createFluid(canvas: HTMLCanvasElement, host: HTMLElement) {
       [width, height] = hostSize();
       resize(width, height);
     },
-    step({ from, to, dt, phase, emissionScale, dyeScale }: FluidStep) {
+    step({ from, to, dt, phase, emissionScale, dyeScale, persistence }: FluidStep) {
       const [w, h] = hostSize();
       const resized = w !== width || h !== height;
       if (resized) {
@@ -226,7 +227,7 @@ function createFluid(canvas: HTMLCanvasElement, host: HTMLElement) {
       u.radius.value = silk.radius * Math.min(1, width / height);
       u.force.value = silk.force;
       u.spin.value = silk.curl;
-      u.decay.value = silk.decay;
+      u.decay.value = silk.decay / persistence;
       u.light.value = silk.light;
       advect(flow.read, flow.write);
       flow.swap();

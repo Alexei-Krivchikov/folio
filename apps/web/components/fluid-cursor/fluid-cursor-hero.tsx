@@ -21,6 +21,8 @@ const SLOW_AVERAGE_FRAME_MS = 28;
 const DYE_TAPER_START_PX_PER_SECOND = 950;
 const DYE_TAPER_END_PX_PER_SECOND = 3000;
 const MAX_MANUAL_DYE_REDUCTION = 0.18;
+const POINTER_STOP_TRANSITION_MS = 100;
+const MOVING_TRAIL_PERSISTENCE = 1.55;
 
 type VortexVariation = { mirror: boolean; verticalOffset: number };
 
@@ -156,29 +158,32 @@ export function FluidCursorHero() {
         phase = 0.26 + progress * 0.52;
         emission = dt * 30;
       }
-      if (!point || (vortexStart === undefined && now - lastMove >= dissipationMs)) {
+      const manual = vortexStart === undefined;
+      const idleMs = Math.max(0, now - lastMove);
+      if (!point || (manual && idleMs >= dissipationMs)) {
         stop();
         return;
       }
 
       try {
         const from = previous ?? point;
+        const pointerMotion = Math.max(0, 1 - idleMs / POINTER_STOP_TRANSITION_MS);
         fluid.step({
           from,
           to: point,
           dt,
           phase,
           emissionScale: emission,
-          dyeScale:
-            vortexStart === undefined
-              ? manualDyeScale(
-                  from,
-                  point,
-                  Math.max(0.001, (lastMove - previousMove) / 1000),
-                  layer.clientWidth,
-                  layer.clientHeight,
-                )
-              : 1,
+          persistence: manual ? 1 + (MOVING_TRAIL_PERSISTENCE - 1) * pointerMotion : 1,
+          dyeScale: manual
+            ? manualDyeScale(
+                from,
+                point,
+                Math.max(0.001, (lastMove - previousMove) / 1000),
+                layer.clientWidth,
+                layer.clientHeight,
+              )
+            : 1,
         });
         previous = point;
         previousMove = lastMove;

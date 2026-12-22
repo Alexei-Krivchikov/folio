@@ -62,7 +62,7 @@ export function Hero({ posterVisible, children }: { posterVisible: boolean; chil
             <Link href="#contact" className={cn(buttonVariants(), "max-md:h-11")}>
               Write to me
             </Link>
-            <Link href="#projects" className={cn(buttonVariants({ variant: "outline" }), "max-md:h-11")}>
+            <Link href="#projects" className={cn(buttonVariants(), "max-md:h-11")}>
               See projects
             </Link>
           </motion.div>

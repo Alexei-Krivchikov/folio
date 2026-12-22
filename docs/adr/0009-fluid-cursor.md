@@ -16,3 +16,7 @@ The visual reference is branch `prototype/fluid-cursor` at `9735248`. Desktop B 
 - **Mobile.** While the Hero is visible, draw a vortex, let it dissipate, pause and repeat with slight path variations. Swipes only scroll. Stop when the Hero leaves the viewport and resume when it returns.
 - **Performance.** Use the browser's frame cadence without a fixed FPS cap. Keep motion timing and smoke emission aligned with the pinned reference across refresh rates; its cadence-dependent density is accepted. Pause in hidden tabs. On sustained performance problems, lower simulation resolution first. If performance remains poor, stop and show the Poster.
 - **Accessibility and failure.** Respect reduced motion on load and when the setting changes. Show the Poster when motion is disabled, JavaScript or required graphics support is unavailable, loading fails or the graphics context is lost. Keep content and navigation usable throughout.
+
+## Desktop manual trail
+
+[Story 027](../specs/027-home-interaction-polish/spec.md) adopts the moderate preview. Slow decay while the desktop pointer moves so earlier parts of a circular gesture stay visible longer. Restore the reference decay rate over the first 100 ms after movement stops to avoid prolonging the idle fade. Keep the reference dissipation window and three-second repeat. Automatic passes use the reference decay on desktop and mobile.

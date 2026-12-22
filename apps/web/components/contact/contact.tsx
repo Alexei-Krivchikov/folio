@@ -44,7 +44,7 @@ export function Contact() {
       >
         {links.map((link) => (
           <motion.div key={link.label} variants={fadeUp}>
-            <MagneticButton>
+            <MagneticButton maxOffset={link.primary ? 3 : undefined}>
               <a
                 href={link.href}
                 target={link.external ? "_blank" : undefined}
@@ -52,6 +52,7 @@ export function Contact() {
                 className={cn(
                   buttonVariants({ variant: link.primary ? "default" : "outline" }),
                   "h-14 px-8 text-base md:h-16 md:px-10",
+                  !link.primary && "border-foreground/45",
                 )}
               >
                 {link.label}
