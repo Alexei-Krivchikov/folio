@@ -6,7 +6,7 @@ Status: Done
 
 The home page shows Fluid Cursor, but the folio Case study only describes scroll-triggered animation. A reader cannot tell how the Hero keeps its content available while the effect loads or when motion is unavailable.
 
-The DominoCRM Case study describes Alexei as part of the product team. It omits that he took over the existing frontend and reworked the entire application for multichannel support, including the addition of VK.
+The DominoCRM Case study describes Alexei as part of the product team. It omits that he took over the existing frontend and reworked the entire application for multichannel support, including the addition of VK. It also leaves his backend and occasional full-stack work unclear.
 
 ## Solution
 
@@ -20,9 +20,9 @@ The [verification record for spec 024](../024-fluid-cursor/issues/03-verificatio
 
 ### DominoCRM
 
-Replace the opening sentence under **My role and technical highlights** with these two sentences. Keep the following sentence about the areas of the product Alexei worked on.
+Replace the opening sentence under **My role and technical highlights** with these three sentences. Keep the following sentence about the areas of the product Alexei worked on.
 
-> After taking over the existing DominoCRM frontend at Anthill, I continued its development on my own. I rewrote the frontend logic and redesigned every page to support multiple channels, including the new VK channel.
+> After taking over the existing DominoCRM frontend at Anthill, I continued its development on my own. I rewrote the frontend logic and redesigned every page to support multiple channels, including the new VK channel. I also contributed to the backend and occasionally worked across the full stack.
 
 ## Scope and verification
 
