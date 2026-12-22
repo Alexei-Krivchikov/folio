@@ -19,13 +19,12 @@ stack:
   - PostgreSQL
   - JWT
   - Passport
+  - npm workspaces
 links:
   github:
-    - label: UI
-      url: https://github.com/Alexei-Krivchikov/book-tracker-ui
-    - label: API
-      url: https://github.com/Alexei-Krivchikov/book-tracker-api
-  website: https://book-tracker-ui.vercel.app
+    - label: Monorepo
+      url: https://github.com/Alexei-Krivchikov/book-tracker
+  website: https://book-tracker-ten-swart.vercel.app
 cover: /projects/book-tracker/library.png
 gallery:
   - src: /projects/book-tracker/search.png
@@ -46,6 +45,8 @@ The frontend is a Next.js App Router app on React 19 and TypeScript, styled with
 
 The API is a NestJS service in TypeScript. Data lives in PostgreSQL behind Prisma ORM, incoming payloads are validated with DTOs and `class-validator`, and authentication uses Passport with JWT access and refresh tokens, with passwords hashed by bcrypt. Book search is proxied through the Google Books API, so the client never talks to it directly.
 
+Both sides live in one repository as npm workspaces, with the frontend in `apps/web` and the API in `apps/api`.
+
 ## Key features
 
 - Registration and login with JWT access and refresh tokens
@@ -57,9 +58,9 @@ The API is a NestJS service in TypeScript. Data lives in PostgreSQL behind Prism
 
 ## My role and technical highlights
 
-I designed and wrote the whole stack myself, and kept the two repositories as one product rather than two exercises.
+I designed and wrote the whole stack myself, and keep the frontend and the API in one monorepo as separate workspaces.
 
-- **One contract, two repos.** The API owns the data model and the DTOs, and the frontend mirrors it in typed entities, so a change in the backend shape surfaces as a type error on the client instead of a runtime bug.
+- **One contract, one repo.** The API owns the data model and the DTOs, and the frontend mirrors it in typed entities, so a change in the backend shape surfaces as a type error on the client instead of a runtime bug.
 - **Server state as a cache, not as component state.** TanStack Query holds the library and search results, which keeps the components free of loading flags and makes repeat requests cheap.
 - **Auth that survives a reload.** Short-lived access tokens with refresh tokens on the API, wired into a NextAuth session on the frontend.
 - **Layered by rule, not by habit.** Feature-Sliced Design gives every module a place, which matters more the longer a side project lives.
