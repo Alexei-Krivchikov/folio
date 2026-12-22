@@ -48,6 +48,7 @@ The site is a Next.js 16 App Router app on React 19 and TypeScript in strict mod
 
 I designed and built folio end to end, and ran it like a small product: every feature starts as a written spec with user stories and acceptance criteria, gets broken into small vertical tickets, and lands through focused commits. Stack decisions are recorded as architecture decision records.
 
+- **Fluid Cursor.** I built the WebGL smoke effect in the Hero. The content appears before the renderer loads, and a static background takes over when reduced motion is enabled or the effect cannot run.
 - **Content as typed data.** Project frontmatter is validated by a schema at build time, and cards and Case study headers read from the same source, so they can't drift apart.
 - **Static by design.** Every page is pre-rendered; unknown Project URLs return 404 instead of rendering empty pages.
 - **Monorepo from day one.** Shared TypeScript and Biome configuration and internal packages keep the web app lean and leave room for future apps.
