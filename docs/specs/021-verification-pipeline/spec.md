@@ -1,6 +1,6 @@
 # Spec 021 — Verification pipeline: checks that tell the truth
 
-Status: Ready
+Status: Done
 
 ## Problem Statement
 
