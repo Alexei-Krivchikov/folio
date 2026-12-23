@@ -4,7 +4,7 @@ order: 2
 name: Book Tracker
 type: personal
 year: "2026"
-summary: "A full-stack reading tracker: search books, build a personal library, set a reading status and a rating. Next.js frontend and NestJS API, both written from scratch."
+summary: "A full-stack reading tracker for finding books and organizing a personal library. Try the sample shelf without signing in."
 stack:
   - Next.js 16
   - React 19
@@ -24,43 +24,35 @@ links:
   github:
     - label: Monorepo
       url: https://github.com/Alexei-Krivchikov/book-tracker
-  website: https://book-tracker-ten-swart.vercel.app
-cover: /projects/book-tracker/library.png
+  website: https://book-tracker-ten-swart.vercel.app/en
+cover: /projects/book-tracker/demo-shelf.png
 gallery:
-  - src: /projects/book-tracker/search.png
-    alt: Book Tracker search results
-  - src: /projects/book-tracker/library.png
-    alt: Book Tracker personal library with statuses and ratings
+  - src: /projects/book-tracker/landing.png
+    alt: English Book Tracker landing page with a demo link and sample shelf preview
+  - src: /projects/book-tracker/demo-shelf-dark.png
+    alt: English Book Tracker demo shelf in dark mode with sample books, reading statistics, and status filters
 ---
 
 ## About
 
-Book Tracker is an app for readers who want one place for the books they plan to read, are reading, or have finished. You sign in, search for a book, add it to your personal library, give it a reading status and a rating, and remove it when you no longer need it.
+Book Tracker brings the books you want to read, are reading, and have finished into one personal library. In the app, you can search for a title, add it to your shelf, and set a reading status or rating.
 
-I built both sides of it: the frontend app and the API behind it. It's a personal project, so it was also the place to practise a full vertical slice — from the database schema up to the rendered list.
+The public showcase is available in English and Russian. [Explore the demo shelf](https://book-tracker-ten-swart.vercel.app/en/demo) to browse sample books, filter by reading status, and switch between light and dark themes without creating an account.
 
 ## Tech stack
 
-The frontend is a Next.js App Router app on React 19 and TypeScript, styled with Tailwind CSS and shadcn/ui. Server state goes through TanStack Query, so requests are cached and shared between screens, and authentication is handled by NextAuth. The codebase follows Feature-Sliced Design, with `app`, `pages`, `widgets`, `features`, `entities` and `shared` layers.
-
-The API is a NestJS service in TypeScript. Data lives in PostgreSQL behind Prisma ORM, incoming payloads are validated with DTOs and `class-validator`, and authentication uses Passport with JWT access and refresh tokens, with passwords hashed by bcrypt. Book search is proxied through the Google Books API, so the client never talks to it directly.
-
-Both sides live in one repository as npm workspaces, with the frontend in `apps/web` and the API in `apps/api`.
+I built the frontend with Next.js, React, TypeScript, and TanStack Query. The NestJS API stores account libraries in PostgreSQL through Prisma. Both are npm workspaces in one repository. Playwright covers the public navigation and signed-in library workflows.
 
 ## Key features
 
-- Registration and login with JWT access and refresh tokens
-- Book search backed by an external books API
-- A personal library: add a book, remove it, keep it per user
-- Reading status for every book — planned, reading, completed or dropped
-- Ratings for books in the library
-- Cached requests on the client with TanStack Query
+- Public landing page and sample shelf in English and Russian
+- Shelf filters and a light or dark theme
+- Book search across Google Books and Open Library
+- Personal library with reading statuses and ratings
 
 ## My role and technical highlights
 
-I designed and wrote the whole stack myself, and keep the frontend and the API in one monorepo as separate workspaces.
+I designed and built the frontend and API, including the public showcase and the personal library.
 
-- **One contract, one repo.** The API owns the data model and the DTOs, and the frontend mirrors it in typed entities, so a change in the backend shape surfaces as a type error on the client instead of a runtime bug.
-- **Server state as a cache, not as component state.** TanStack Query holds the library and search results, which keeps the components free of loading flags and makes repeat requests cheap.
-- **Auth that survives a reload.** Short-lived access tokens with refresh tokens on the API, wired into a NextAuth session on the frontend.
-- **Layered by rule, not by habit.** Feature-Sliced Design gives every module a place, which matters more the longer a side project lives.
+- **Demo with no backend dependency.** The shelf uses sample data. Visitors can switch languages and keep the selected filter during navigation without an account or an API request.
+- **Search fallback.** The API starts with Google Books and uses Open Library when the primary catalog is unavailable. Playwright covers the fallback and verifies that a book saved from it remains in the library after reload.
